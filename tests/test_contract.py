@@ -21,6 +21,7 @@ class FileContractTest(unittest.TestCase):
             manifest = manifest_path.read_bytes()
             data = json.loads(manifest)
             self.assertEqual(data["seed"], 42)
+            self.assertEqual(set(data["datasets"]), {"food101", "imagenette"})
             for dataset in data["datasets"].values():
                 sets = []
                 for split in ("train", "val", "test"):
@@ -32,7 +33,11 @@ class FileContractTest(unittest.TestCase):
                 self.assertEqual(len(set.union(*sets)), 24)
 
             runs = sorted((root / "outputs/runs").glob("*/*/smoke"))
-            self.assertEqual(len(runs), 12)
+            self.assertEqual(
+                {(run.parent.parent.name, run.parent.name) for run in runs},
+                {(dataset, family) for dataset in ("food101", "imagenette")
+                 for family in ("global", "local", "deep_features", "end_to_end")},
+            )
             for run in runs:
                 with (run / "metrics.csv").open(newline="") as stream:
                     metrics, = csv.DictReader(stream)

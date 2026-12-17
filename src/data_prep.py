@@ -1,4 +1,4 @@
-"""Build the shared manifest from PJ2 and prepared Fashion-MNIST files."""
+"""Build the shared manifest from the PJ2 train and test splits."""
 import argparse
 from collections import defaultdict
 import json
@@ -7,10 +7,7 @@ import random
 
 
 SEED = 42
-FASHION_CLASSES = [
-    "t-shirt_top", "trouser", "pullover", "dress", "coat",
-    "sandal", "shirt", "sneaker", "bag", "ankle_boot",
-]
+PJ2_SPLIT_COUNTS = {"food101": (4500, 1500), "imagenette": (9469, 3925)}
 
 
 def write_split(classes, official_train, test):
@@ -35,37 +32,17 @@ def write_split(classes, official_train, test):
     }
 
 
-def fashion_records(root, split):
-    base = Path("data/raw/fashion-mnist") / split
-    return [
-        {"path": path.relative_to(root).as_posix(), "label": label}
-        for label in FASHION_CLASSES
-        for path in sorted((root / base / label).glob("*.png"))
-    ]
-
-
 def load_real(root, pj2_manifest, datasets):
+    if pj2_manifest is None:
+        raise ValueError("准备 PJ2 划分时请传入 --pj2-manifest")
+    pj2 = json.loads(pj2_manifest.read_text(encoding="utf-8"))["datasets"]
     output = {}
-    pj2 = {}
-    if {"food101", "imagenette"}.intersection(datasets):
-        if pj2_manifest is None:
-            raise ValueError("使用 Food-101 或 Imagenette 时请传入 --pj2-manifest")
-        pj2 = json.loads(pj2_manifest.read_text(encoding="utf-8"))["datasets"]
-
     for name in datasets:
-        if name == "fashion_mnist":
-            classes = FASHION_CLASSES
-            train = fashion_records(root, "train")
-            test = fashion_records(root, "test")
-            if (len(train), len(test)) != (60000, 10000):
-                raise ValueError("Fashion-MNIST 应有 60000 张官方训练图和 10000 张官方测试图")
-        else:
-            dataset = pj2[name]
-            classes = dataset["classes"]
-            train, test = dataset["train"], dataset["test"]
-            expected = {"food101": (4500, 1500), "imagenette": (9469, 3925)}[name]
-            if (len(train), len(test)) != expected:
-                raise ValueError(f"{name} 必须沿用 PJ2 的完整训练和测试划分")
+        dataset = pj2[name]
+        classes = dataset["classes"]
+        train, test = dataset["train"], dataset["test"]
+        if (len(train), len(test)) != PJ2_SPLIT_COUNTS[name]:
+            raise ValueError(f"{name} 必须沿用 PJ2 的完整训练和测试划分")
         rows = train + test
         paths = [row["path"] for row in rows]
         if len(set(paths)) != len(paths) or any(
@@ -95,7 +72,7 @@ def make_smoke(root):
             row = {"path": path.relative_to(root).as_posix(), "label": label}
             (train if index < 10 else test).append(row)
     fixture = write_split(classes, train, test)
-    return {name: fixture for name in ("fashion_mnist", "food101", "imagenette")}
+    return {name: fixture for name in PJ2_SPLIT_COUNTS}
 
 
 def main():
@@ -104,8 +81,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pj2-manifest", type=Path)
     parser.add_argument("--datasets", nargs="+",
-                        choices=["fashion_mnist", "food101", "imagenette"],
-                        default=["fashion_mnist", "food101", "imagenette"])
+                        choices=tuple(PJ2_SPLIT_COUNTS), default=tuple(PJ2_SPLIT_COUNTS))
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if args.smoke and args.root.resolve() == Path(".").resolve():

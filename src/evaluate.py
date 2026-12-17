@@ -33,7 +33,8 @@ def evaluate(manifest_path, prediction_path, output):
         or prediction["manifest_sha256"] != digest
         or prediction["seed"] != manifest["seed"]
         or prediction["split"] != "test"
-        or family not in {"pixel", "shallow", "cnn", "transformer"}
+        or name not in {"food101", "imagenette"}
+        or family not in {"global", "local", "deep_features", "end_to_end"}
         or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", run_id)
     ):
         raise ValueError("预测文件元数据与接口或清单不一致")

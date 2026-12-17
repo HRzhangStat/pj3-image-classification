@@ -10,8 +10,9 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--dataset", required=True)
-    parser.add_argument("--family", required=True, choices=["pixel", "shallow", "cnn", "transformer"])
+    parser.add_argument("--dataset", required=True, choices=["food101", "imagenette"])
+    parser.add_argument("--family", required=True,
+                        choices=["global", "local", "deep_features", "end_to_end"])
     args = parser.parse_args()
     raw = args.manifest.read_bytes()
     manifest = json.loads(raw)
