@@ -1,0 +1,9 @@
+# Python 3.11 推荐。冒烟检查仅用标准库，正式训练使用以下起始版本。
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.6.1
+opencv-python-headless==4.12.0.88
+Pillow==11.3.0
+matplotlib==3.10.3
+torch==2.7.1
+torchvision==0.22.1
