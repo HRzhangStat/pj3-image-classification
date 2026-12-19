@@ -1,0 +1,5 @@
+dataset,family,run_id,feature,selected_trial,validation_macro_f1,selected_feature_dim,model_params,accuracy,macro_f1,images_per_second
+food101,global,hsv-hist,hsv_hist,hsv-bins32-rbf-svm-c1,0.37611542290211614,96,397541,0.3953333333333333,0.3935175407407947,1080.1668637174012
+food101,local,sift-bovw,sift_bovw,sift-bovw-k256-rbf-svm-c1,0.556796880163588,256,1015699,0.5993333333333334,0.6003292757621072,22.126277720734695
+imagenette,global,hsv-hist,hsv_hist,hsv-bins32-rbf-svm-c10,0.4144800763772019,96,845802,0.4257324840764331,0.4244731406493242,952.4756322500991
+imagenette,local,sift-bovw,sift_bovw,sift-bovw-k128-rbf-svm-c1,0.5963353493438376,128,1051309,0.6033121019108281,0.6020124838149337,34.23777247196203

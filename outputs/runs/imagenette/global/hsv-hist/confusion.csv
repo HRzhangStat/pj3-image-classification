@@ -1,0 +1,11 @@
+true_label,English springer,French horn,cassette player,chain saw,church,garbage truck,gas pump,golf ball,parachute,tench
+English springer,153,28,27,29,27,19,25,24,14,49
+French horn,36,152,25,26,37,16,29,23,14,36
+cassette player,45,32,150,28,15,32,18,17,16,4
+chain saw,37,30,34,122,18,18,35,28,10,54
+church,22,61,10,19,167,34,22,21,37,16
+garbage truck,26,18,20,28,23,187,48,10,12,17
+gas pump,34,50,35,36,37,59,128,13,14,13
+golf ball,39,26,35,18,31,17,18,152,44,19
+parachute,17,15,18,8,19,16,9,30,251,7
+tench,30,29,7,32,18,20,13,21,8,209
