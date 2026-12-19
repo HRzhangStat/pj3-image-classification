@@ -1,0 +1,7 @@
+dataset,split,count,decoded,decode_errors,width_min,width_median,width_max,height_min,height_median,height_max,modes
+food101,train,4050,4050,0,288,512.0,512,236,512.0,512,"{""RGB"": 4050}"
+food101,val,450,450,0,288,512.0,512,210,512.0,512,"{""RGB"": 450}"
+food101,test,1500,1500,0,287,512.0,512,271,512.0,512,"{""RGB"": 1500}"
+imagenette,train,8525,8525,0,320,426,1605,320,320,1415,"{""L"": 155, ""RGB"": 8370}"
+imagenette,val,944,944,0,320,426.0,1588,320,320.0,1019,"{""L"": 18, ""RGB"": 926}"
+imagenette,test,3925,3925,0,320,426,1225,320,320,924,"{""L"": 69, ""RGB"": 3856}"
