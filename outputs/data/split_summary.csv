@@ -1,0 +1,49 @@
+dataset,split,label,count
+food101,train,sushi,675
+food101,train,tacos,675
+food101,train,takoyaki,675
+food101,train,tiramisu,675
+food101,train,tuna_tartare,675
+food101,train,waffles,675
+food101,val,sushi,75
+food101,val,tacos,75
+food101,val,takoyaki,75
+food101,val,tiramisu,75
+food101,val,tuna_tartare,75
+food101,val,waffles,75
+food101,test,sushi,250
+food101,test,tacos,250
+food101,test,takoyaki,250
+food101,test,tiramisu,250
+food101,test,tuna_tartare,250
+food101,test,waffles,250
+imagenette,train,English springer,860
+imagenette,train,French horn,861
+imagenette,train,cassette player,894
+imagenette,train,chain saw,773
+imagenette,train,church,847
+imagenette,train,garbage truck,865
+imagenette,train,gas pump,838
+imagenette,train,golf ball,856
+imagenette,train,parachute,864
+imagenette,train,tench,867
+imagenette,val,English springer,95
+imagenette,val,French horn,95
+imagenette,val,cassette player,99
+imagenette,val,chain saw,85
+imagenette,val,church,94
+imagenette,val,garbage truck,96
+imagenette,val,gas pump,93
+imagenette,val,golf ball,95
+imagenette,val,parachute,96
+imagenette,val,tench,96
+imagenette,test,English springer,395
+imagenette,test,French horn,394
+imagenette,test,cassette player,357
+imagenette,test,chain saw,386
+imagenette,test,church,409
+imagenette,test,garbage truck,389
+imagenette,test,gas pump,419
+imagenette,test,golf ball,399
+imagenette,test,parachute,390
+imagenette,test,tench,387
