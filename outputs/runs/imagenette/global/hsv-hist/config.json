@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "dataset": "imagenette",
+  "family": "global",
+  "run_id": "hsv-hist",
+  "seed": 42,
+  "manifest_sha256": "81566c711390e79df0a0d899954ddc5ad2bd12157e848bdf734bb9670c773bc2",
+  "smoke": false,
+  "command": "python experiments/pj2_baselines.py --dataset imagenette --family global --workers 4",
+  "hyperparameters": {
+    "family": "hsv_hist",
+    "bins": 32,
+    "candidate_bins": [
+      8,
+      16,
+      32
+    ],
+    "preprocessing": {
+      "input": "decoded BGR image; RGB conversion and HSV conversion inside the timed region",
+      "image_size": "original resolution, no resize",
+      "histogram": "H (0-180), S and V (0-256), per-channel bins, concatenated and L1-normalised",
+      "augmentation": null
+    },
+    "image_size": "original resolution, no resize",
+    "augmentation": null,
+    "batch_size": 1,
+    "pretrained": null,
+    "pretrained_weights": null,
+    "vocabulary": null,
+    "candidate_classifiers": [
+      {
+        "classifier": "knn",
+        "n_neighbors": 5,
+        "weights": "uniform",
+        "metric": "euclidean",
+        "library": "sklearn.neighbors.KNeighborsClassifier",
+        "n_jobs": -1,
+        "standardizer": "StandardScaler fitted on train"
+      },
+      {
+        "classifier": "rbf_svm",
+        "C": 1.0,
+        "kernel": "rbf",
+        "gamma": "scale",
+        "library": "sklearn.svm.SVC",
+        "cache_size": 1000,
+        "probability": false,
+        "decision_function_shape": "ovr",
+        "tol": 0.001,
+        "random_state": 42,
+        "standardizer": "StandardScaler fitted on train"
+      },
+      {
+        "classifier": "rbf_svm",
+        "C": 10.0,
+        "kernel": "rbf",
+        "gamma": "scale",
+        "library": "sklearn.svm.SVC",
+        "cache_size": 1000,
+        "probability": false,
+        "decision_function_shape": "ovr",
+        "tol": 0.001,
+        "random_state": 42,
+        "standardizer": "StandardScaler fitted on train"
+      },
+      {
+        "classifier": "logistic_regression",
+        "C": 0.1,
+        "library": "sklearn.linear_model.LogisticRegression",
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "max_iter": 1000,
+        "fit_intercept": true,
+        "standardizer": "StandardScaler fitted on train"
+      },
+      {
+        "classifier": "logistic_regression",
+        "C": 1.0,
+        "library": "sklearn.linear_model.LogisticRegression",
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "max_iter": 1000,
+        "fit_intercept": true,
+        "standardizer": "StandardScaler fitted on train"
+      },
+      {
+        "classifier": "logistic_regression",
+        "C": 10.0,
+        "library": "sklearn.linear_model.LogisticRegression",
+        "penalty": "l2",
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "max_iter": 1000,
+        "fit_intercept": true,
+        "standardizer": "StandardScaler fitted on train"
+      }
+    ],
+    "selected": {
+      "selected_trial": "hsv-bins32-rbf-svm-c10",
+      "selected_hyperparameters": {
+        "classifier": "rbf_svm",
+        "C": 10.0,
+        "kernel": "rbf",
+        "gamma": "scale",
+        "library": "sklearn.svm.SVC",
+        "cache_size": 1000,
+        "probability": false,
+        "decision_function_shape": "ovr",
+        "tol": 0.001,
+        "random_state": 42,
+        "standardizer": "StandardScaler fitted on train"
+      },
+      "validation_accuracy": 0.4184322033898305,
+      "validation_macro_f1": 0.4144800763772019,
+      "selection": "Validation macro-F1, then validation accuracy, then first logged candidate"
+    },
+    "inference_parameter_counts": {
+      "standardizer_mean": 96,
+      "standardizer_scale": 96,
+      "support_vectors": 773088,
+      "dual_coefficients": 72477,
+      "intercepts": 45
+    },
+    "trainable_parameters": 845802,
+    "selected_feature_dim": 96,
+    "parameter_count_scope": "preprocessing has no fitted scalars; StandardScaler mean and scale; fitted classifier parameters (for kNN the stored reference vectors and labels, for the RBF SVM the support vectors, dual coefficients and intercepts, for logistic regression coefficients and intercepts); optimizer state and training caches excluded"
+  },
+  "training": {
+    "device": "cpu",
+    "feature_extraction_workers": 4,
+    "benchmark_threads": 1,
+    "opencv_threads": 1,
+    "samples": {
+      "train": 8525,
+      "val": 944,
+      "test": 3925
+    },
+    "feature_extraction_seconds": 4.726825200021267,
+    "vocabulary_seconds": 0.0,
+    "classifier_search_seconds": 34.05106650001835,
+    "training_seconds": 38.77789170003962,
+    "benchmark_total_seconds": 24.66950259997975,
+    "batch_size": 1,
+    "epochs": 1,
+    "optimizer": "LIBSVM SMO for the RBF-kernel dual problem",
+    "selection": "Validation macro-F1, then validation accuracy, then first logged candidate",
+    "random_seeds": {
+      "python": 42,
+      "numpy": 42,
+      "kmeans": 42,
+      "classifier_random_state": 42
+    },
+    "deterministic": true,
+    "disk_and_decode_outside_timer": true
+  },
+  "environment": {
+    "host": "DESKTOP-7TCCSH2",
+    "cpu": "Intel(R) Core(TM) i5-14600K",
+    "platform": "Windows-11-10.0.29704-SP0",
+    "python": "3.13.9",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "opencv-python-headless": "5.1.0.95",
+      "Pillow": "13.0.0",
+      "threadpoolctl": "3.8.0"
+    },
+    "peak_rss_mib": 197.8
+  }
+}
