@@ -294,6 +294,9 @@ def run(args, argv):
             sys.executable, str(REPO / "src/evaluate.py"), "--manifest", str(args.manifest),
             "--pred", str(output / "pred.json"), "--output-dir", str(output),
         ], check=True)
+        for filename in ("metrics.csv", "confusion.csv"):
+            csv_path = output / filename
+            csv_path.write_bytes(csv_path.read_bytes().replace(b"\r\n", b"\n"))
         write_error_notes(output / "error_notes.md", rows, predictions)
         output.rename(destination)
 
