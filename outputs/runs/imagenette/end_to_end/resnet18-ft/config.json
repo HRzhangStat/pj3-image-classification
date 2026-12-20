@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "dataset": "imagenette",
+  "seed": 42,
+  "family": "end_to_end",
+  "run_id": "resnet18-ft",
+  "manifest_sha256": "81566c711390e79df0a0d899954ddc5ad2bd12157e848bdf734bb9670c773bc2",
+  "smoke": false,
+  "hyperparameters": {
+    "backbone": "resnet18",
+    "weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "preprocessing": {
+      "color": "RGB",
+      "train_random_resized_crop": 224,
+      "scale": [
+        0.65,
+        1.0
+      ],
+      "ratio": [
+        0.75,
+        1.3333333333333333
+      ],
+      "horizontal_flip_probability": 0.5,
+      "eval_resize_short_edge": 256,
+      "eval_center_crop": 224,
+      "interpolation": "bilinear",
+      "antialias": true,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "loss": "CrossEntropyLoss",
+    "label_smoothing": 0.05,
+    "schedule": {
+      "head_only_epochs": 1,
+      "frozen_batchnorm_epoch_1": true,
+      "warmup_lr": 0.003,
+      "full_epochs": 7,
+      "backbone_lr": 5e-05,
+      "head_lr": 0.0005,
+      "decay": "new AdamW at epoch 2; cosine after each full epoch to zero"
+    },
+    "inference_parameter_counts": {
+      "backbone": 11176512,
+      "bn_running_statistics": 9600,
+      "classifier": 5130
+    },
+    "trainable_head_only": 5130,
+    "trainable_full": 11181642
+  },
+  "training": {
+    "device": "cuda",
+    "workers": 0,
+    "train_precision": "bf16 AMP",
+    "validation_precision": "fp32",
+    "epochs": 8,
+    "training_seconds": 305.71724930003984,
+    "peak_cuda_allocated_mib": 988.95166015625,
+    "samples": {
+      "train": 8525,
+      "val": 944,
+      "test": 3925
+    },
+    "selection": "full-network epochs 2-8: highest val accuracy, then lowest val loss, then earliest epoch",
+    "best_epoch": 6,
+    "best_val_accuracy": 0.9841101694915254,
+    "deterministic_algorithms": true,
+    "loader_seed": 42,
+    "benchmark_threads": 1,
+    "checkpoint_sha256": "2eea8b961185feb7f3b103757fb74520fdf6962aa4446188d0fe56bd58f52706"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.14",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900KF",
+    "gpu": "NVIDIA GeForce RTX 4070",
+    "cuda": "12.6",
+    "cudnn": 90701,
+    "packages": {
+      "torch": "2.7.1+cu126",
+      "torchvision": "0.22.1+cu126",
+      "numpy": "2.2.6",
+      "Pillow": "11.3.0",
+      "matplotlib": "3.10.3"
+    },
+    "intra_op_threads": 1,
+    "inter_op_threads": 1,
+    "cublas_workspace_config": ":4096:8",
+    "benchmark_cpu": "13th Gen Intel(R) Core(TM) i9-13900KF"
+  },
+  "command": "python experiments/cnn_finetune.py --dataset imagenette --device cuda --workers 0"
+}

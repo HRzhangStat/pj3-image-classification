@@ -59,7 +59,7 @@ def plot_curves(run_dir):
                    edgecolors="#526175", linewidths=1.25, zorder=3)
 
     low = max(0, min(ax.get_ylim()[0] for ax in axes[1:]))
-    high = min(1, max(ax.get_ylim()[1] for ax in axes[1:]))
+    high = max(ax.get_ylim()[1] for ax in axes[1:])
     for ax in axes[1:]:
         ax.set_ylim(low, high)
         ax.yaxis.set_major_formatter(PercentFormatter(xmax=1))

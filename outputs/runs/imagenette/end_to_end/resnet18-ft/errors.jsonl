@@ -1,0 +1,63 @@
+{"path": "data/raw/imagenette2-320/val/n01440764/n01440764_15560.JPEG", "true_label": "tench", "pred_label": "golf ball"}
+{"path": "data/raw/imagenette2-320/val/n01440764/n01440764_190.JPEG", "true_label": "tench", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n02102040/n02102040_1910.JPEG", "true_label": "English springer", "pred_label": "golf ball"}
+{"path": "data/raw/imagenette2-320/val/n02979186/ILSVRC2012_val_00035482.JPEG", "true_label": "cassette player", "pred_label": "garbage truck"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_10041.JPEG", "true_label": "cassette player", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_10200.JPEG", "true_label": "cassette player", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_13510.JPEG", "true_label": "cassette player", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_13740.JPEG", "true_label": "cassette player", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_1810.JPEG", "true_label": "cassette player", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_20561.JPEG", "true_label": "cassette player", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_22992.JPEG", "true_label": "cassette player", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_24591.JPEG", "true_label": "cassette player", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_3472.JPEG", "true_label": "cassette player", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n02979186/n02979186_8861.JPEG", "true_label": "cassette player", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_10200.JPEG", "true_label": "chain saw", "pred_label": "church"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_12370.JPEG", "true_label": "chain saw", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_13920.JPEG", "true_label": "chain saw", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_14120.JPEG", "true_label": "chain saw", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_14351.JPEG", "true_label": "chain saw", "pred_label": "golf ball"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_15690.JPEG", "true_label": "chain saw", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_17192.JPEG", "true_label": "chain saw", "pred_label": "cassette player"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_17200.JPEG", "true_label": "chain saw", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_25302.JPEG", "true_label": "chain saw", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_2562.JPEG", "true_label": "chain saw", "pred_label": "cassette player"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_32.JPEG", "true_label": "chain saw", "pred_label": "cassette player"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_32191.JPEG", "true_label": "chain saw", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_35692.JPEG", "true_label": "chain saw", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n03000684/n03000684_7920.JPEG", "true_label": "chain saw", "pred_label": "cassette player"}
+{"path": "data/raw/imagenette2-320/val/n03028079/n03028079_10141.JPEG", "true_label": "church", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03028079/n03028079_15602.JPEG", "true_label": "church", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03394916/ILSVRC2012_val_00041242.JPEG", "true_label": "French horn", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03394916/n03394916_29541.JPEG", "true_label": "French horn", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03394916/n03394916_35620.JPEG", "true_label": "French horn", "pred_label": "gas pump"}
+{"path": "data/raw/imagenette2-320/val/n03394916/n03394916_37852.JPEG", "true_label": "French horn", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03394916/n03394916_38471.JPEG", "true_label": "French horn", "pred_label": "tench"}
+{"path": "data/raw/imagenette2-320/val/n03394916/n03394916_47300.JPEG", "true_label": "French horn", "pred_label": "golf ball"}
+{"path": "data/raw/imagenette2-320/val/n03394916/n03394916_7000.JPEG", "true_label": "French horn", "pred_label": "cassette player"}
+{"path": "data/raw/imagenette2-320/val/n03417042/n03417042_1271.JPEG", "true_label": "garbage truck", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03417042/n03417042_130.JPEG", "true_label": "garbage truck", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03417042/n03417042_3331.JPEG", "true_label": "garbage truck", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03417042/n03417042_3821.JPEG", "true_label": "garbage truck", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03417042/n03417042_5682.JPEG", "true_label": "garbage truck", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_14420.JPEG", "true_label": "gas pump", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_14891.JPEG", "true_label": "gas pump", "pred_label": "cassette player"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_15772.JPEG", "true_label": "gas pump", "pred_label": "garbage truck"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_16712.JPEG", "true_label": "gas pump", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_17110.JPEG", "true_label": "gas pump", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_19050.JPEG", "true_label": "gas pump", "pred_label": "garbage truck"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_19282.JPEG", "true_label": "gas pump", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_20130.JPEG", "true_label": "gas pump", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n03425413/n03425413_251.JPEG", "true_label": "gas pump", "pred_label": "garbage truck"}
+{"path": "data/raw/imagenette2-320/val/n03445777/n03445777_10592.JPEG", "true_label": "golf ball", "pred_label": "tench"}
+{"path": "data/raw/imagenette2-320/val/n03445777/n03445777_16150.JPEG", "true_label": "golf ball", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03445777/n03445777_3222.JPEG", "true_label": "golf ball", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03445777/n03445777_5971.JPEG", "true_label": "golf ball", "pred_label": "tench"}
+{"path": "data/raw/imagenette2-320/val/n03445777/n03445777_6432.JPEG", "true_label": "golf ball", "pred_label": "chain saw"}
+{"path": "data/raw/imagenette2-320/val/n03445777/n03445777_7711.JPEG", "true_label": "golf ball", "pred_label": "parachute"}
+{"path": "data/raw/imagenette2-320/val/n03888257/ILSVRC2012_val_00002990.JPEG", "true_label": "parachute", "pred_label": "church"}
+{"path": "data/raw/imagenette2-320/val/n03888257/n03888257_12212.JPEG", "true_label": "parachute", "pred_label": "French horn"}
+{"path": "data/raw/imagenette2-320/val/n03888257/n03888257_12501.JPEG", "true_label": "parachute", "pred_label": "tench"}
+{"path": "data/raw/imagenette2-320/val/n03888257/n03888257_5662.JPEG", "true_label": "parachute", "pred_label": "tench"}
+{"path": "data/raw/imagenette2-320/val/n03888257/n03888257_9371.JPEG", "true_label": "parachute", "pred_label": "church"}
+{"path": "data/raw/imagenette2-320/val/n03888257/n03888257_9932.JPEG", "true_label": "parachute", "pred_label": "church"}
