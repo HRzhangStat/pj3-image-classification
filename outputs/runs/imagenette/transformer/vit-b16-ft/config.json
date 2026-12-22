@@ -99,5 +99,5 @@
     "cublas_workspace_config": ":4096:8",
     "benchmark_cpu": "Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz"
   },
-  "command": "python experiments/vit_finetune.py --dataset imagenette --device cuda --workers 4 --epochs 10"
+  "command": "python experiments/vit_finetune.py --dataset imagenette --device cuda --workers 4 --epochs 10 --benchmark-device cuda"
 }

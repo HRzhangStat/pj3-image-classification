@@ -254,7 +254,8 @@ def configuration(model, identity, training, workers, epochs, args):
                cuda=torch.version.cuda, cudnn=torch.backends.cudnn.version(),
                packages={pkg: version(pkg) for pkg in names}, intra_op_threads=torch.get_num_threads(),
                inter_op_threads=torch.get_num_interop_threads(), cublas_workspace_config=os.environ["CUBLAS_WORKSPACE_CONFIG"])
-    cmd = f"python experiments/vit_finetune.py --dataset {identity['dataset']} --device {args.device} --workers {workers} --epochs {epochs}"
+    cmd = (f"python experiments/vit_finetune.py --dataset {identity['dataset']} --device {args.device} "
+           f"--workers {workers} --epochs {epochs} --benchmark-device {args.benchmark_device}")
     return dict(**identity, smoke=False, hyperparameters=params, training=training, environment=env, command=cmd)
 
 
