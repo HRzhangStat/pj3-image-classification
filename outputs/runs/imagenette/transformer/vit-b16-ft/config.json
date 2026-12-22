@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "dataset": "imagenette",
+  "seed": 42,
+  "family": "end_to_end",
+  "run_id": "vit-b16-ft",
+  "manifest_sha256": "81566c711390e79df0a0d899954ddc5ad2bd12157e848bdf734bb9670c773bc2",
+  "smoke": false,
+  "hyperparameters": {
+    "backbone": "vit_b_16",
+    "weights": "ViT_B_16_Weights.IMAGENET1K_V1",
+    "weights_url": "https://download.pytorch.org/models/vit_b_16-c867db91.pth",
+    "weights_sha256": "c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9",
+    "image_size": 224,
+    "preprocessing": {
+      "color": "RGB",
+      "train_random_resized_crop": 224,
+      "scale": [
+        0.65,
+        1.0
+      ],
+      "ratio": [
+        0.75,
+        1.3333333333333333
+      ],
+      "horizontal_flip_probability": 0.5,
+      "eval_resize_short_edge": 256,
+      "eval_center_crop": 224,
+      "interpolation": "bilinear",
+      "antialias": true,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "optimizer": "AdamW",
+    "weight_decay": 0.05,
+    "batch_size": 32,
+    "loss": "CrossEntropyLoss",
+    "label_smoothing": 0.05,
+    "schedule": {
+      "head_only_epochs": 1,
+      "full_epochs": 9,
+      "backbone_lr": 2e-05,
+      "head_lr": 0.0002,
+      "decay": "cosine"
+    },
+    "inference_parameter_counts": {
+      "total": 85806346,
+      "classifier": 7690,
+      "backbone": 85798656
+    },
+    "trainable_head_only": 7690,
+    "trainable_full": 85806346
+  },
+  "training": {
+    "device": "cuda",
+    "workers": 4,
+    "train_precision": "bf16 AMP",
+    "validation_precision": "fp32",
+    "epochs": 10,
+    "training_seconds": 315.91065269196406,
+    "peak_cuda_allocated_mib": 3363.30419921875,
+    "samples": {
+      "train": 8525,
+      "val": 944,
+      "test": 3925
+    },
+    "selection": "all epochs: highest validation accuracy, then lowest validation loss, then earliest epoch",
+    "best_epoch": 8,
+    "best_val_accuracy": 0.9978813559322034,
+    "deterministic_algorithms": true,
+    "loader_seed": 42,
+    "benchmark_threads": 1,
+    "checkpoint_sha256": "0084d238f4ea32e1e12a0d5735b48a8e25f8bde63e352a833d88fa0c3f87efed"
+  },
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "cpu": "Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "packages": {
+      "torch": "2.14.0",
+      "torchvision": "0.29.2",
+      "numpy": "2.3.5",
+      "Pillow": "13.0.0",
+      "matplotlib": "3.10.3"
+    },
+    "intra_op_threads": 1,
+    "inter_op_threads": 1,
+    "cublas_workspace_config": ":4096:8",
+    "benchmark_cpu": "Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz"
+  },
+  "command": "python experiments/vit_finetune.py --dataset imagenette --device cuda --workers 4 --epochs 10 --benchmark-device cuda"
+}

@@ -1,0 +1,11 @@
+dataset,method,run_id,accuracy,macro_f1,images_per_second,model_params,metrics_source,notes
+food101,PJ2 全局 HSV 颜色,hsv-hist,0.3953333333,0.3935175407,1080.1668637,397541,outputs/runs/food101/global/hsv-hist/metrics.csv,bins=32; RBF-SVM C=1
+food101,PJ2 局部 SIFT/BoVW,sift-bovw,0.5993333333,0.6003292758,22.1262777,1015699,outputs/runs/food101/local/sift-bovw/metrics.csv,vocab=256; RBF-SVM C=1
+food101,预训练 ResNet-18 深度特征+线性分类,resnet18-linear,0.8680000000,0.8682813664,22.4544101,11190214,outputs/runs/food101/deep_features/resnet18-linear/metrics.csv,logistic regression C=0.01
+food101,ResNet-18 端到端微调,resnet18-ft,0.9380000000,0.9382693290,29.5496159,11189190,outputs/runs/food101/end_to_end/resnet18-ft/metrics.csv,best epoch=6
+food101,E 第二种深度模型（待补）,E待补,,,,,待 E 包提交,不编造结果
+imagenette,PJ2 全局 HSV 颜色,hsv-hist,0.4257324841,0.4244731406,952.4756323,845802,outputs/runs/imagenette/global/hsv-hist/metrics.csv,bins=32; RBF-SVM C=10
+imagenette,PJ2 局部 SIFT/BoVW,sift-bovw,0.6033121019,0.6020124838,34.2377725,1051309,outputs/runs/imagenette/local/sift-bovw/metrics.csv,vocab=128; RBF-SVM C=1
+imagenette,预训练 ResNet-18 深度特征+线性分类,resnet18-linear,0.9882802548,0.9882518069,22.7409462,11192266,outputs/runs/imagenette/deep_features/resnet18-linear/metrics.csv,logistic regression C=1
+imagenette,ResNet-18 端到端微调,resnet18-ft,0.9839490446,0.9838562380,29.6470182,11191242,outputs/runs/imagenette/end_to_end/resnet18-ft/metrics.csv,best epoch=6
+imagenette,E 第二种深度模型（待补）,E待补,,,,,待 E 包提交,不编造结果
