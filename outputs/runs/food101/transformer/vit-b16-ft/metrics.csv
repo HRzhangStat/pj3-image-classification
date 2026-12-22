@@ -1,0 +1,2 @@
+dataset,family,run_id,split,seed,manifest_sha256,n_test,accuracy,macro_f1,images_per_second,model_params,device,batch_size,warmup_passes,timed_passes,timed_images,elapsed_seconds
+food101,end_to_end,vit-b16-ft,test,42,81566c711390e79df0a0d899954ddc5ad2bd12157e848bdf734bb9670c773bc2,1500,0.972,0.9720066722876397,3.2381545329343293,85803270,cpu,1,1,3,4500,1389.6804350230377

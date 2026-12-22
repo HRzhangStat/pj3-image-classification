@@ -1,0 +1,7 @@
+true_label,sushi,tacos,takoyaki,tiramisu,tuna_tartare,waffles
+sushi,238,4,2,0,3,3
+tacos,1,245,0,0,4,0
+takoyaki,0,1,245,0,4,0
+tiramisu,0,0,0,246,0,4
+tuna_tartare,5,5,1,0,239,0
+waffles,2,1,0,2,0,245
